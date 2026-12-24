@@ -22,6 +22,10 @@ const h = require('./harness');
 
 // CHAIN_*, ROLE_REGISTRY_ADDRESS and GOVERNOR_KEYS come from backend/services/api/.env (loaded by the API's config).
 
+// ethers looks for a mined transaction only every 4 s by default. On a 2 s block network that would be
+// measured as blockchain time, so the measurement polls every 100 ms.
+const POLL_MS = 100;
+
 const stats = (xs) => {
   const s = [...xs].sort((x, y) => x - y);
   const mean = s.reduce((p, x) => p + x, 0) / (s.length || 1);
@@ -43,6 +47,7 @@ async function main() {
   if (!blockchainService.enabled) {
     lines.push('Anchoring skipped: CHAIN_* variables are not set in backend/services/api/.env');
   } else {
+    blockchainService.writer().provider.pollingInterval = POLL_MS;
     const chain = `bench-${Date.now()}`;
     for (let i = 1; i <= 100; i += 1) {
       const r = await blockchainService.anchorLedgerHead(chain, i, crypto.randomBytes(32).toString('hex'));
@@ -64,6 +69,7 @@ async function main() {
   const keys = (process.env.GOVERNOR_KEYS || '').split(',').map((k) => k.trim()).filter(Boolean);
   if (h.api.config.chain.roleRegistryAddress && keys.length >= 2) {
     const provider = new ethers.JsonRpcProvider(h.api.config.chain.rpcUrl);
+    provider.pollingInterval = POLL_MS;
     const abi = ['function propose(uint8,bytes32,uint8,address,uint8) returns (uint256)', 'function approve(uint256)', 'function proposalCount() view returns (uint256)', 'function threshold() view returns (uint8)'];
     const g1 = new ethers.Contract(h.api.config.chain.roleRegistryAddress, abi, new ethers.NonceManager(new ethers.Wallet(keys[0], provider)));
     const g2 = new ethers.Contract(h.api.config.chain.roleRegistryAddress, abi, new ethers.NonceManager(new ethers.Wallet(keys[1], provider)));
@@ -100,6 +106,7 @@ async function main() {
   // 2b. emergency sign-in review (D12): the hospital opens a case, two administrators close it
   if (h.api.config.chain.emergencyReviewAddress && keys.length >= 2) {
     const provider = new ethers.JsonRpcProvider(h.api.config.chain.rpcUrl);
+    provider.pollingInterval = POLL_MS;
     const abi = ['function openCase(bytes32,bytes32,bytes32)', 'function review(bytes32,uint8)'];
     const hospital = new ethers.Contract(h.api.config.chain.emergencyReviewAddress, abi, blockchainService.writer());
     const r1 = new ethers.Contract(h.api.config.chain.emergencyReviewAddress, abi, new ethers.NonceManager(new ethers.Wallet(keys[0], provider)));

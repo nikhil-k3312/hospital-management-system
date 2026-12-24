@@ -68,7 +68,9 @@ function main() {
     blockchain: { nodes: { generate: true, count: 4 } },
   };
   fs.writeFileSync(path.join(OUT, 'qbftConfigFile.json'), JSON.stringify(qbftConfig, null, 2));
-  run('docker', ['run', '--rm', '-v', `${OUT}:/data`, IMAGE, 'operator', 'generate-blockchain-config',
+  // The image's own entrypoint runs the command twice (first to check permissions), and the second run
+  // then fails with "Output directory already exists": call besu directly.
+  run('docker', ['run', '--rm', '--entrypoint', '/opt/besu/bin/besu', '-v', `${OUT}:/data`, IMAGE, 'operator', 'generate-blockchain-config',
     '--config-file=/data/qbftConfigFile.json', '--to=/data/networkFiles', '--private-key-file-name=key']);
 
   const keysDir = path.join(OUT, 'networkFiles', 'keys');
