@@ -164,12 +164,12 @@ every anchored head; authenticator set-up only on the first-login browser (or wi
 network change at refresh re-scored (`REFRESH_ON_NETWORK_CHANGE`); trusted device bound to browser
 family + OS; anchor rate cap (`ANCHOR_MIN_SECONDS`); one IP-hash function everywhere; pilot scripts.
 
-Guide's decisions (26 Nov 2026), now the defaults:
+Guide's decisions (26 Nov 2026, login rules made stricter on 27 Dec 2026), now the defaults:
 
 | Decision | Setting |
 |---|---|
-| D10: thresholds derived from the approved rules (`experiments/thresholds/rules.csv`: R1-R5, R7, R10, R12) with the calibrated points and a floor of 50 | 70 / 50 for every role |
-| Problem 15: trust-score points calibrated on the RBA dataset (location stays 35/20/15/5 until the AHP survey) | device 18/0, time 14/0, network 33/33/0 |
+| D10: thresholds derived from the approved rules (`experiments/thresholds/rules.csv`: R1-R13) with the calibrated points and a floor of 50. When the location is not shared, the password alone is never enough (R6, R8, R9, R13); a VPN at home needs the authenticator app (R11) | 80 / 66 for every role |
+| Problem 15: trust-score points calibrated on the RBA dataset (location 35/20/15 as designed, 0 when the position is far from the IP address) | device 18/0, time 14/0, network 33/33/0 |
 | D1: authenticator app required for every role | `TOTP_REQUIRED_ROLES=patient,doctor,admin,insurance_agent` |
 | D12: every emergency sign-in opens a case in `EmergencyReview.sol`; it closes only when k of n administrators give the same verdict with their own wallets (same administrators and k as the role registry) | `EMERGENCY_REVIEW_ADDRESS`, admin page "Emergency Reviews" |
 

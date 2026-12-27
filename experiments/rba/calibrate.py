@@ -103,11 +103,11 @@ def main():
     open(os.path.join(OUT, 'weights_rba.txt'), 'w').write(text + '\n')
     json.dump(result, open(os.path.join(OUT, 'weights_rba.json'), 'w'), indent=2)
     # Points file for the API (CONTEXT_POINTS), derive.py --points and evaluate.py --points.
-    # Location keeps its band ratios (35/20/15/5 of 35) scaled to the AHP weight; the dataset cannot
+    # Location keeps its band ratios (35/20/15 of 35; far = 0 since 27 Dec 2026, see config.js) scaled to the AHP weight; the dataset cannot
     # tell the hospital network from a known one, so both get the calibrated "known" points.
     if 'ato' in result:
         lw = int(round(args.location_weight))
-        loc = {'near': lw, 'mid': round(lw * 20 / 35), 'unknown': round(lw * 15 / 35), 'far': round(lw * 5 / 35)}
+        loc = {'near': lw, 'mid': round(lw * 20 / 35), 'unknown': round(lw * 15 / 35), 'far': 0}
         lp = result['ato']['level_points']
         pts = {'location': loc, 'device': dict(lp['device']), 'time': dict(lp['time']),
                'network': {'hospital': lp['network']['known'], 'known': lp['network']['known'], 'new': lp['network']['new']},

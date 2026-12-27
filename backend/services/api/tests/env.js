@@ -18,7 +18,7 @@ process.env.TOTP_ENC_KEY = '00112233445566778899aabbccddeeff00112233445566778899
 process.env.TOTP_REQUIRED_ROLES = '';
 process.env.CONTEXT_PROFILE = 'carma';
 // The worked examples in the tests use the paper's reference model, not the adopted defaults
-// (calibrated points, 70/50): pin it, so a developer's .env cannot change what the tests check.
+// (calibrated points, 80/66): pin it, so a developer's .env cannot change what the tests check.
 // tests/unit/adoptedPolicy.test.js checks the adopted defaults against rules.csv.
 process.env.CONTEXT_POINTS = JSON.stringify({
   location: { near: 35, mid: 20, unknown: 15, far: 5 }, device: { trusted: 25, new: 10 },

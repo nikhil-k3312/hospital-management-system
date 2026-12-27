@@ -20,11 +20,13 @@ const toBool = (value, fallback) => (value === undefined || value === '' ? fallb
 // Trust-score points per signal level (Problem 15, review issue 5). CONTEXT_POINTS (JSON, same shape)
 // and RISK_<ROLE>_UPPER / _LOWER override them.
 //
-// Adopted 26 Nov 2026 (guide's answers, decisions D10 and Problem 15):
+// Adopted 27 Dec 2026 (guide's answers of 26 Nov, made stricter on 27 Dec; decisions D10 and Problem 15):
 //   points     = calibrated on the RBA dataset: experiments/rba/out/context_points.json
-//                (location kept at 35/20/15/5 until the AHP survey, Problem 15 part B)
+//                (location 35/20/15 as designed, the optional AHP survey was skipped; a position far from
+//                the IP gives 0, like the worst level of every other signal: with 5, a login at home
+//                through a VPN (R11) and a night login at a ward PC could not be told apart)
 //   thresholds = experiments/thresholds/derive.py --points ../rba/out/context_points.json --min-lower 50
-//                on the approved rules.csv: 70/50 for every role
+//                on the approved rules.csv: 80/66 for every role
 // The paper's original model (35/25/20/20 and 65/50, 70/55, 70/55, 80/60) is the REFERENCE below; the
 // test suite pins it (tests/env.js) because its worked examples use those numbers.
 const REFERENCE_POINTS = {
@@ -35,14 +37,14 @@ const REFERENCE_POINTS = {
   penalty: { perFailure: 10, max: 30 },
 };
 const DEFAULT_POINTS = {
-  location: { near: 35, mid: 20, unknown: 15, far: 5 },
+  location: { near: 35, mid: 20, unknown: 15, far: 0 },
   device: { trusted: 18, new: 0 },
   time: { duty: 14, off: 0 },
   network: { hospital: 33, known: 33, new: 0 },
   penalty: { perFailure: 10, max: 30 },
 };
 const DEFAULT_THRESHOLDS = {
-  patient: [70, 50], insurance_agent: [70, 50], doctor: [70, 50], admin: [70, 50],
+  patient: [80, 66], insurance_agent: [80, 66], doctor: [80, 66], admin: [80, 66],
 };
 function parsePoints(raw) {
   if (!raw) return DEFAULT_POINTS;

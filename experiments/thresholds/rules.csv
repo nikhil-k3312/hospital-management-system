@@ -4,6 +4,11 @@ R2,all,"New browser, IP far from GPS, new network",far,new,*,new,0,third_factor
 R3,doctor;admin;insurance_agent,"Staff: new browser, no location, new network",unknown,new,*,new,0,third_factor
 R4,admin,"Administrator on a network never used before",*,trusted,*,new,0,at_least_code
 R5,doctor,"Doctor on the enrolled ward PC, hospital network, duty hours, GPS agrees",near,trusted,duty,hospital,0,password_only
+R6,doctor,"Doctor on the enrolled ward PC, hospital network, duty hours, location not shared (guide, 27 Dec: password alone is not enough)",unknown,trusted,duty,hospital,0,at_least_code
 R7,patient,"Patient at home on the enrolled device, GPS agrees, any time",near,trusted,*,known,0,password_only
+R8,patient,"Patient at home on the enrolled device, daytime, location not shared (guide, 27 Dec: password alone is not enough)",unknown,trusted,duty,known,0,at_least_code
+R9,insurance_agent,"Agent in the office on the enrolled device, office hours, location not shared (guide, 27 Dec: password alone is not enough)",unknown,trusted,duty,known,0,at_least_code
 R10,insurance_agent;doctor,"Staff device on a new network in the same region",mid,trusted,*,new,0,at_least_code
+R11,all,"Enrolled device at home through a VPN, any time (guide, 27 Dec: authenticator needed)",far,trusted,*,known,0,third_factor
 R12,doctor,"Doctor on a network never used before (guide, question 2)",*,trusted,*,new,0,at_least_code
+R13,admin,"Administrator on the enrolled office PC, duty hours, location not shared (guide, 27 Dec: same cut-offs for every role)",unknown,trusted,duty,hospital,0,at_least_code

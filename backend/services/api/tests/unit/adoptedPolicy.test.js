@@ -45,7 +45,7 @@ const meets = {
   not_third_factor: (risk) => risk !== 'high',
 };
 
-describe('adopted policy (guide, 26 Nov 2026)', () => {
+describe('adopted policy (guide, 27 Dec 2026)', () => {
   const saved = config.context.riskThresholds;
   beforeAll(() => {
     config.context.riskThresholds = Object.fromEntries(Object.entries(config.DEFAULT_THRESHOLDS).map(([r, [upper, lower]]) => [r, { upper, lower }]));
@@ -55,7 +55,7 @@ describe('adopted policy (guide, 26 Nov 2026)', () => {
   const rules = parseCsv(fs.readFileSync(RULES, 'utf8'));
 
   test('the approved rules file has the rules the guide kept', () => {
-    expect(rules.map((r) => r.rule)).toEqual(['R1', 'R2', 'R3', 'R4', 'R5', 'R7', 'R10', 'R12']);
+    expect(rules.map((r) => r.rule)).toEqual(['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'R11', 'R12', 'R13']);
   });
 
   test.each(rules.map((r) => [r.rule, r]))('%s holds for every role and context it covers', (_, rule) => {
@@ -67,6 +67,15 @@ describe('adopted policy (guide, 26 Nov 2026)', () => {
         expect({ rule: rule.rule, role, ctx, score: s, ok: meets[rule.requirement](risk) }).toMatchObject({ ok: true });
       }
     }
+  });
+
+  test('the cut-offs are the same for all four roles (guide, 27 Dec)', () => {
+    ROLES.forEach((role) => expect(config.DEFAULT_THRESHOLDS[role]).toEqual([80, 66]));
+  });
+
+  test('a night login at the usual ward PC without a shared position needs the emailed code, not the authenticator', () => {
+    const s = score({ location: 'unknown', device: 'trusted', time: 'off', network: 'hospital' }, 0, config.DEFAULT_POINTS);
+    expect(contextService.tierFor(s, { role: 'doctor', deviceKnown: true, profile: 'carma' }).risk).toBe('medium');
   });
 
   test('the adopted points keep the required shape: the best level of each signal adds up to 100', () => {
