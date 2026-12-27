@@ -456,14 +456,6 @@
                         }
                     },
                     {
-                        element: '.trust-indicators',
-                        popover: {
-                            title: 'Trusted by Thousands',
-                            description: 'Join 487K+ patients and 12K+ providers.',
-                            side: 'bottom'
-                        }
-                    },
-                    {
                         element: '#features',
                         popover: {
                             title: 'Platform for Everyone',
