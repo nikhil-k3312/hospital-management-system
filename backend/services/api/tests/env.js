@@ -35,3 +35,5 @@ process.env.CHAIN_CONTRACT_ADDRESS = '';
 process.env.CHAIN_PRIVATE_KEY = '';
 process.env.ROLE_REGISTRY_ADDRESS = '';
 process.env.EMERGENCY_REVIEW_ADDRESS = '';
+// Nor to the developer's IPFS node (ipfs-blockchain.test.js has its own IPFS_TEST_API switch).
+process.env.IPFS_API_URL = '';
